@@ -1,12 +1,15 @@
-from flask import Flask, render_template, request
+from flask import Flask
+
+from src.scripts import simple_page
+from src.scripts import login
 
 app = Flask(__name__)
+# 
 
-
-@app.route("/")
-def home():
-    return render_template("login.html", page_title="Login")
-
+def main():
+    # app.register_blueprint(simple_page)
+    app.register_blueprint(login)
+    
 
 if __name__ == "__main__":
-    app.run(debug=True) 
+    app.run(debug=True)
