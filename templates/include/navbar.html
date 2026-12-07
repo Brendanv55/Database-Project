@@ -1,0 +1,12 @@
+<div id="navbar">
+    <h1> Welcome </h1>
+    
+   {%if data:%}
+      <form action="/logout/" method="post"> 
+        <input type="submit" value="Logout">
+     </form>
+   {%endif%}
+     <form action="/" method="post"> 
+        <input type="submit" value="Login">
+     </form>
+</div>
