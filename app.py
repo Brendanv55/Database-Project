@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request
-import json, mysql.connector # run pip install mysql.connector
+import json, mysql.connector
 from pathlib import Path
 
 
@@ -12,6 +12,17 @@ with open(config_path) as f:
 
 # Need to import procedures before this will work
 # Also configure config.json
+
+adminUser = ["adminUsername", "adminPassword"]
+# Admin username and password
+teacherUser = ["teacherUsername", "teacherPassword"]
+studentUser = ["studentUsername", "studentPassword"]
+
+
+IS_ADMIN = False
+IS_PROFESSOR = False
+
+
 def fetch_procedure_results(cursor, proc_name, args=()):
     cursor.callproc(proc_name, args)
     for result in cursor.stored_results():
@@ -28,18 +39,18 @@ def get_db_conn():
     )
 
 
-adminUser = ["adminUsername", "adminPassword"]
-# Admin username and password
-teacherUser = ["teacherUsername", "teacherPassword"]
-studentUser = ["studentUsername", "studentPassword"]
+
 @app.route("/")
 @app.route("/", methods = ['Post', 'Get'])
 def home():
     if request.method == 'POST':
         userInfo= [request.form['username'], request.form['password']]
         if userInfo[0] == adminUser[0] and userInfo[1] == adminUser[1]:
+            IS_ADMIN = True
+            IS_PROFESSOR = True
             return render_template("admin.html", data = adminUser)
         elif userInfo[0] == teacherUser[0] and userInfo[1]== teacherUser[1]:
+            IS_PROFESSOR = True
             return render_template("teacher.html", data = teacherUser)
         elif userInfo[0] == studentUser[0] and userInfo[1] == studentUser[1]:
             return render_template("student.html", data = studentUser)
@@ -57,20 +68,45 @@ def logout():
 
 
 # Can be used to browse data , can add features for modifying data
-@app.route("/browse/", methods = ["Get"])#, "Post"])
-def browse():
+@app.route("/browse/", methods = ["Get", "Post"])
+def browse(headers = None, data = None):
+    CAN_EDIT = IS_ADMIN or IS_PROFESSOR
+    CAN_DELETE = IS_ADMIN 
+
+    if headers is None or data is None:
+        print("Headers / data missing!", headers, data)
+        return 67
     
-    # data = fetch_procedure_results(get_db_conn().cursor(), "get_all_students")
     
-    data = [
-        { "ID": 67, "Name": "Bjork", "Credits":32, "GPA": 3.2},
-        {"ID": 99, "Name": "Brendan", "Credits": 2, "GPA": 4.0}
-    ]
+    if request.method == "POST":
+        if not CAN_EDIT:
+            return 404
+
+        
     
-    headers = data[0].keys() if data else []
-    print(data, headers)
+    # data = [
+    #     { "ID": 67, "Name": "Bjork", "Credits":32, "GPA": 3.2},
+    #     {"ID": 99, "Name": "Brendan", "Credits": 2, "GPA": 4.0}
+    # ]
+    
+    # headers = data[0].keys() if data else []
+    
+    
+    # print(data, headers)]]]
     return render_template("browse.html", headers = headers, data = data)
 
+
+# Brendan: Placeholder to test /browse
+
+# @app.route('/teacher/', methods = ['Get'])
+# def teacher():
+#     if not (IS_PROFESSOR or IS_ADMIN):
+#         return 404    
+
+#     cursor = get_db_conn()
+#     data = fetch_procedure_results(cursor, 'teaches_read')
+#     headers = data[0].keys() if data else []
+#     return browse(headers, data)
 
 #Student's page procedures
 @app.route('/takes_enroll/', methods = ['Post','Get'])
