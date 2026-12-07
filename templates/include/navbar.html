@@ -1,29 +1,12 @@
 <div id="navbar">
     <h1> Welcome </h1>
-    <!-- {% if loggedIn %}
-        <h4>
-        {% if status == admin %}
-         Admin 
-        {% endif %}
-        {% if status == teacher %}
-         Teacher 
-        {% endif %}
-        {% if status == student %}
-         Student 
-        {% endif %}
-        {% username %}
-        </h4>
-    {% endif %} -->
-    <!-- Should display Welcome [status] [username] -->
-
-     <!-- {% if loggedIn %}
-     <form action="/logout/" method="post"> 
+    
+   {%if data:%}
+      <form action="/logout/" method="post"> 
         <input type="submit" value="Logout">
      </form>
-     {% endif %} -->
-     <!-- {% if !loggedIn %} -->
-     <form action="/login/" method="post"> 
+   {%endif%}
+     <form action="/" method="post"> 
         <input type="submit" value="Login">
      </form>
-     <!-- {% endif %} -->
 </div>
