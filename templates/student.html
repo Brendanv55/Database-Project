@@ -3,5 +3,16 @@
     <h1> {{ data[0] }} </h1>
 
     <p>Hello {{ data[0] }}</p>
+    <form action="/takes_enroll/" method="post">
+                <label for="stu_id">ID:</label><br>
+                    <input type="text" id="stu_id" name="stu_id" value=""><br>
+                <label for="course_id">Course ID:</label><br>
+                    <input type="text" id="course_id" name="course_id" value=""><br>
+                <label for="sec_id">Section ID:</label><br>
+                     <input type="text" id="sec_id" name="sec_id" value=""><br>
+                <label for="sem">Semester:</label><br>
+                    <input type="text" id="sem" name="sem" value=""><br>
+                <input type="submit" value="Insert">
+            </form> 
   
 {% endblock %}

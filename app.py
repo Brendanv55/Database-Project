@@ -71,5 +71,22 @@ def browse():
     print(data, headers)
     return render_template("browse.html", headers = headers, data = data)
 
+
+#Student's page procedures
+@app.route('/takes_enroll/', methods = ['Post','Get'])
+def takes_enroll():
+    if request.method == 'POST':
+        stu_id=request.form['stu_id']
+        course_id=request.form['course_id']
+        sec_id=request.form['sec_id']
+        sem=request.form['sem']
+        year="2026"
+        cursor = mysql.connection.cursor()
+        cursor.execute('''CALL takes_enroll(%s, %s, %s, %s, %s)''',(stu_id, course_id, sec_id, sem, year))
+        mysql.connection.commit()
+        #cursor.execute('''CALL search_id({})'''.format(stu_id))
+        return render_template('student.html', data = cursor.fetchall())
+
+
 if __name__ == "__main__":
     app.run(debug=True) 
