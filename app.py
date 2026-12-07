@@ -117,9 +117,9 @@ def takes_enroll():
         sec_id=request.form['sec_id']
         sem=request.form['sem']
         year="2026"
-        cursor = mysql.connection.cursor()
+        cursor = get_db_conn()
         cursor.execute('''CALL takes_enroll(%s, %s, %s, %s, %s)''',(stu_id, course_id, sec_id, sem, year))
-        mysql.connection.commit()
+        mysql.connector.commit()
         #cursor.execute('''CALL search_id({})'''.format(stu_id))
         return render_template('student.html', data = cursor.fetchall())
 
