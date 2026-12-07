@@ -103,6 +103,13 @@ BEGIN
     i_ID = instructor.ID AND fName = instructor.name_first AND lName = instructor.name_last AND deptName = instructor.dept_name AND salary = instructor.salary ;
 END//
 
+DROP PROCEDURE IF EXISTS `instructor_update`//
+PROCEDURE `instructor_update`(id_ varchar(5), name_ varchar(20), dept_ varchar(20), salary_ decimal(8,2))
+BEGIN
+  update instructor set name = name_, dept_name = dept_, salary = salary_ where id = id_;
+END//
+
+
 DROP PROCEDURE IF EXISTS `prereq_create`//
 CREATE PROCEDURE `prereq_create`(c_ID varchar(8), pre_ID varchar(8))
 BEGIN
@@ -116,6 +123,13 @@ BEGIN
     SELECT * FROM prereq  WHERE
     c_ID = prereq.course_ID ;
 END//
+
+DROP PROCEDURE IF EXISTS `prereq_update`//
+CREATE PROCEDURE `prereq_update`(course_id_ varchar(8), prereq_id_ varchar(8))
+BEGIN
+  update prereq set prereq_id = prereq_id_ where course_id = course_id_;
+END//
+DELIMITER ;
 
 DROP PROCEDURE IF EXISTS `time_slot_drop`//
 CREATE PROCEDURE `time_slot_drop`(c_ID varchar(8), pre_ID varchar(8))

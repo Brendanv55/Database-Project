@@ -16,6 +16,13 @@ END$$
 DELIMITER ;
 
 
+CREATE DEFINER=`root`@`localhost` PROCEDURE `prereq_update`(course_id_ varchar(8), prereq_id_ varchar(8))
+BEGIN
+  update prereq set prereq_id = prereq_id_ where course_id = course_id_;
+END$$
+DELIMITER ;
+
+
 CREATE DEFINER=`root`@`localhost` PROCEDURE `time_slot_drop`(c_ID varchar(8), pre_ID varchar(8))
 BEGIN
     DELETE FROM prereq WHERE 
