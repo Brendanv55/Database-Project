@@ -1,5 +1,4 @@
 DELIMITER $$
-
 CREATE DEFINER=`root`@`localhost` PROCEDURE `student_create`(s_ID varchar(5), fName varchar(20), lName varchar(20), deptName varchar(20), creds decimal(3,0))
 BEGIN
     INSERT INTO student
@@ -7,7 +6,7 @@ BEGIN
 END$$
 DELIMITER ;
 
-
+DELIMITER $$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `student_read`(s_ID varchar(5))
 BEGIN
     SELECT * FROM student WHERE
@@ -15,7 +14,7 @@ BEGIN
 END$$
 DELIMITER ;
 
-
+DELIMITER $$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `student_drop`(s_ID varchar(5), fName varchar(20), lName varchar(20), deptName varchar(20), creds decimal(3,0))
 BEGIN
     DELETE FROM student WHERE 
@@ -23,3 +22,9 @@ BEGIN
 END$$
 DELIMITER ; 
 
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `student_read_all`()
+BEGIN
+    SELECT * FROM student ;
+END$$
+DELIMITER ; 

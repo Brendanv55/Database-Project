@@ -1,5 +1,4 @@
 DELIMITER $$
-
 CREATE DEFINER=`root`@`localhost` PROCEDURE `time_slot_create`(t_ID varchar(4), day varchar(1), s_hr float(2,0), s_min decimal(2,0), e_hr decimal(2,0), e_min decimal(2,0))
 BEGIN
     INSERT INTO time_slot
@@ -7,7 +6,7 @@ BEGIN
 END$$
 DELIMITER ;
 
-
+DELIMITER $$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `time_slot_read`(t_ID varchar(4), day varchar(1), s_hr float(2,0), s_min decimal(2,0))
 BEGIN
     SELECT * FROM time_slot WHERE
@@ -15,7 +14,14 @@ BEGIN
 END$$
 DELIMITER ;
 
+DELIMITER $$
+CREATE DEFINER=`root`@`localhost` PROCEDURE `time_slot_read_all`()
+BEGIN
+    SELECT * FROM time_slot ;
+END$$
+DELIMITER ;
 
+DELIMITER $$
 CREATE DEFINER=`root`@`localhost` PROCEDURE `time_slot_drop`(t_ID varchar(4), day varchar(1), s_hr float(2,0), s_min decimal(2,0), e_hr decimal(2,0), e_min decimal(2,0))
 BEGIN
     DELETE FROM time_slot WHERE 
