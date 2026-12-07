@@ -1,6 +1,32 @@
 from flask import Flask, render_template, request
+import json, mysql.connector # run pip install mysql.connector
+from pathlib import Path
+
 
 app = Flask(__name__)
+
+config_path = Path(__file__).resolve().parent / 'config.json'
+with open(config_path) as f:
+    config = json.load(f)
+
+
+# Need to import procedures before this will work
+# Also configure config.json
+def fetch_procedure_results(cursor, proc_name, args=()):
+    cursor.callproc(proc_name, args)
+    for result in cursor.stored_results():
+        columns = result.column_names
+        return [dict(zip(columns, row)) for row in result.fetchall()]
+    return []
+
+def get_db_conn():
+    return mysql.connector.connect(
+        host=config['host'],
+        database=config['dbname'],
+        user=config['user'],
+        password=config['pass']
+    )
+
 
 adminUser = ["adminUsername", "adminPassword"]
 # Admin username and password
@@ -28,6 +54,22 @@ def admin():
 @app.route("/logout/", methods = ["Post"])
 def logout():
     return render_template("login.html")
+
+
+# Can be used to browse data , can add features for modifying data
+@app.route("/browse/", methods = ["Get"])#, "Post"])
+def browse():
+    
+    # data = fetch_procedure_results(get_db_conn().cursor(), "get_all_students")
+    
+    data = [
+        { "ID": 67, "Name": "Bjork", "Credits":32, "GPA": 3.2},
+        {"ID": 99, "Name": "Brendan", "Credits": 2, "GPA": 4.0}
+    ]
+    
+    headers = data[0].keys() if data else []
+    print(data, headers)
+    return render_template("browse.html", headers = headers, data = data)
 
 if __name__ == "__main__":
     app.run(debug=True) 

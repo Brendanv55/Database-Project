@@ -1,0 +1,35 @@
+{% extends  '/include/layout.html' %}
+
+{% block content %}
+    <!-- <p>Headers: {{ headers }}</p> -->
+    <!-- <p>Data: {{ data }}</p> -->
+
+    <body>
+        <div>
+            <!-- browse some data supplied by runner ?  -->
+
+            {% if data %}
+                <table> 
+                    <thead>
+                        <tr>
+                            {% for header in headers %}
+                                <th>{{ header }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                            <tr>
+                                {% for value in row.values() %}
+                                    <td>{{ value }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No data found</p>
+            {% endif %}
+        </div>    
+    </body>
+{% endblock %}
