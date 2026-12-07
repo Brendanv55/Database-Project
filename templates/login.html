@@ -1,0 +1,17 @@
+{% extends  '/include/layout.html' %}
+{% block content %}
+    <title>This is the login page</title>
+    
+    <body>
+        <div>
+            Login page
+
+            <form action="/" method="post">
+                <label for="username">Username:</label><br>
+                    <input type="text" id="username" name="username" value=""><br>
+                <label for="password">Password:</label><br>
+                    <input type="password" id="password" name="password" value=""><br><br>
+                <input type="submit" value="Click me">
+            </form> 
+        </div>    
+{% endblock %}
