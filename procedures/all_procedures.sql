@@ -18,6 +18,12 @@ begin
 select * from advisor;  
 END//
 
+DROP PROCEDURE IF EXISTS `advisor_read_student`//
+CREATE PROCEDURE `advisor_read_student`(student_ID varchar(5))
+begin 
+select * from advisor where advisor.s_id = student_ID;  
+END//
+
 DROP PROCEDURE IF EXISTS `advisor_update`//
 CREATE PROCEDURE `advisor_update`(student_ID varchar(5), instructor_ID varchar(5))
 BEGIN
@@ -185,6 +191,14 @@ BEGIN
     AND section_time_slot_ID=time_slot_ID;
 END//
 
+DROP PROCEDURE IF EXISTS `section_by_semester`//
+CREATE PROCEDURE `section_by_semester`(semester_ varchar(6))
+BEGIN
+  SELECT *
+  FROM section
+  WHERE section.semester = semester_;
+END//
+
 DROP PROCEDURE IF EXISTS `student_create`//
 CREATE PROCEDURE `student_create`(s_ID varchar(5), fName varchar(20), lName varchar(20), deptName varchar(20), creds decimal(3,0))
 BEGIN
@@ -245,6 +259,14 @@ DROP PROCEDURE IF EXISTS `takes_read`//
 CREATE PROCEDURE `takes_read`(stud_ID varchar(5), sem varchar(6))
 BEGIN
     SELECT * FROM takes;
+END//
+
+DROP PROCEDURE IF EXISTS `takes_one_class`//
+CREATE PROCEDURE `takes_one_class`(course_id_ varchar(8))
+BEGIN
+  SELECT *
+  FROM takes
+  WHERE takes.course_id = course_id_;
 END//
 
 DROP PROCEDURE IF EXISTS `teaches_create`//

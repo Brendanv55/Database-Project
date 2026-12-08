@@ -4,22 +4,15 @@
 
     <p>Hello {{ data[0] }}</p>
 
-    <button onclick="window.location.href='/teacher/'">Get some data</button>
     <!-- Submit course grades  -->
     <!-- Change course grades -->
     <br>
      <label for="submitGrade">Submit or change a grade:</label><br>
-        <form action="" id="submitGrade" name="submitGrade">
+        <form action="/teacher/" id="submitGrade" name="submitGrade" method="POST">
             <label for="submitGrade_studentID">Student ID:</label>
-            <select name="submitGrade_studentID" id="submitGrade_studentID">
-                <!-- dynamically pull all student IDs -->
-                <option value="[student ID]"> [student ID]</option>
-            </select>
+            <input type="text" id="submitGrade_studentID" name="submitGrade_studentID">
             <label for="submitGrade_courseID">Course ID:</label>
-            <select name="submitGrade_courseID" id="submitGrade_courseID">
-                <!-- dynamically pull all course IDs matching teaches.teacher ID -->
-                <option value="[course ID]"> [course ID]</option>
-            </select>
+            <input type="text" id="submitGrade_courseID" name="submitGrade_courseID">
             <label for="submitGrade_secID">Section ID:</label>
             <input type="text" id="submitGrade_secID" name="submitGrade_secID">
             <label for="submitGrade_semester">Semester:</label>
@@ -33,59 +26,41 @@
             <input type="number" id="submitGrade_year" name="submitGrade_year">
             <label for="submitGrade_newGrade">New grade:</label>
             <input type="text" id="submitGrade_newGrade" name="submitGrade_newGrade">
-            <input type="submit" value="Submit grade">
+            <input type="submit" value="Submit grade" name="submitGrade">
         </form>
     <br>
     <br>
 
     <!-- Add students and advisor pairs -->
         <label for="addAdvisor">Add student/advisor pair:</label>
-        <form action="" id="addAdvisor" name="addAdvisor">
+        <form action="/teacher/" id="addAdvisor" name="addAdvisor" method="POST">
             <label for="addAdvisor_studentID">Student ID:</label>
-            <select name="addAdvisor_studentID" id="addAdvisor_studentID">
-                <!-- dynamically grab all student IDs -->
-                <option value="[student ID]"> [student ID]</option>
-            </select>
+            <input type="text" id="addAdvisor_studentID" name="addAdvisor_studentID">
             <label for="addAdvisor_instructorID">Instructor ID:</label>
-            <select name="addAdvisor_instructorID" id="addAdvisor_instructorID">
-                <!-- dynamically grab all instructor IDs -->
-                <option value="[instructor ID]"> [instructor ID]</option>
-            </select>
-            <input type="submit" value="Add pair">
+            <input type="text" id="addAdvisor_instructorID" name="addAdvisor_instructorID">
+            <input type="submit" value="Add pair" name="addAdvisor">
         </form>
     <br>
     <br>
 
     <!-- Modify course prereq -->
         <label for="modifyPrereq">Modify a prerequisite class:</label>
-        <form action="" id="modifyPrereq" name="modifyPrereq">
+        <form action="/teacher/" id="modifyPrereq" name="modifyPrereq" method="POST">
             <label for="modifyPrereq_courseID">Course ID:</label>
-            <select name="modifyPrereq_courseID" id="modifyPrereq_courseID">
-                <!-- dynamically pull all course IDs matching teaches.teacher ID -->
-                <option value="[course ID]"> [course ID]</option>
-            </select>
+            <input type="text" id="modifyPrereq_courseID" name="modifyPrereq_courseID">
             <label for="modifyPrereq_prereqID">New prerequisite course ID:</label>
-            <select name="modifyPrereq_prereqID" id="modifyPrereq_prereqID">
-                <!-- dynamically pull all course IDs -->
-                <option value="[prereq ID]"> [prereq ID]</option>
-            </select>
-            <input type="submit" value="Add prerequisite">
+            <input type="text" id="modifyPrereq_prereqID" name="modifyPrereq_prereqID">
+            <input type="submit" value="Add prerequisite" name="modifyPrereq">
         </form>
     <br>
     <br>
     <!-- Remove student from section [drop from takes] -->
         <label for="removeStudent"> Drop student from a section:</label>
-        <form action="" id="removeStudent" name="removeStudent">
+        <form action="/teacher/" id="removeStudent" name="removeStudent" method="POST">
             <label for="removeStudent_studentID">Student ID:</label>
-            <select name="removeStudent_studentID" id="removeStudent_studentID">
-                <!-- dynamically grab all student IDs -->
-                <option value="[student ID]"> [student ID]</option>
-            </select>
+            <input type="text" name="removeStudent_studentID" id="removeStudent_studentID">
             <label for="removeStudent_courseID">Course ID:</label>
-            <select name="removeStudent_courseID" id="removeStudent_courseID">
-                <!-- dynamically pull all course IDs matching teaches.teacher ID -->
-                <option value="[course ID]"> [course ID]</option>
-            </select>
+            <input type="text" name="removeStudent_courseID" id="removeStudent_courseID">
             <label for="removeStudent_secID">Section ID:</label>
             <input type="text" id="removeStudent_secID" name="removeStudent_secID">
             <label for="removeStudent_semester">Semester:</label>
@@ -97,25 +72,23 @@
             </select>
             <label for="removeStudent_year">Year:</label>
             <input type="number" id="removeStudent_year" name="removeStudent_year">
-            <input type="submit" value="Drop student from section">
+            <input type="hidden" id="removeStudent_newGrade" name="removeStudent_newGrade">
+            <input type="submit" value="Drop student from section" name="removeStudent" >
         </form>
     <br>
     <br>
     <!-- Check student roster [browse] -->
         <label for="checkRoster">View roster for a class:</label>
-        <form action="" id="checkRoster" name="checkRoster">
+        <form action="/teacher/" id="checkRoster" name="checkRoster" method="POST">
             <label for="checkRoster_courseID">Course ID:</label>
-            <select name="checkRoster_courseID" id="checkRoster_courseID">
-                <!-- dynamically pull all course IDs matching teaches.teacher ID -->
-                <option value="[course ID]"> [course ID]</option>
-            </select>
-            <input type="submit" value="View roster for class">
+            <input type="text" id="checkRoster_courseID" name="checkRoster_courseID">
+            <input type="submit" value="View roster for class" name="checkRoster">
         </form>
     <br>
     <br>
     <!-- Check sections teaching filtered by semester -->
         <label for="checkSection">View sections by semester</label>
-        <form action="" id="checkSection" name="checkSection">
+        <form action="/teacher/" id="checkSection" name="checkSection" method="POST">
             <label for="checkSection_semester">Semester:</label>
             <select name="checkSection_semester" id="checkSection_semester">
                 <option value="Spring"> Spring</option>
@@ -123,23 +96,22 @@
                 <option value="Fall"> Fall</option>
                 <option value="Winter"> Winter</option>
             </select>
-            <input type="submit" value="Check sections">
+            <input type="submit" value="Check sections" name="checkSection">
         </form>
     <br>
     <br>
     <!-- Modify personal info [excluding ID] -->
      <label for="modifyPersonalInfo">Modify your personal information</label>
-        <form action="" id="modifyPersonalInfo" name="modifyPersonalInfo">
+        <form action="/teacher/" id="modifyPersonalInfo" name="modifyPersonalInfo" method="POST">
+            <label for="modifyPersonalInfo_ID">Your ID: </label>
+            <input type="text" id="modifyPersonalInfo_ID" name="modifyPersonalInfo_ID">
             <label for="modifyPersonalInfo_name">Change name: </label>
             <input type="text" id="modifyPersonalInfo_name" name="modifyPersonalInfo_name">
             <label for="modifyPersonalInfo_dept">Change department:</label>
-            <select name="modifyPersonalInfo_dept" id="modifyPersonalInfo_dept">
-                <!-- dynamically grab all dept names -->
-                <option value="[dept name]">[dept name]</option>
-            </select>
+            <input type="text" id="modifyPersonalInfo_dept" name="modifyPersonalInfo_dept">
             <label for="modifyPersonalInfo_salary">Change salary: </label>
             <input type="number" id="modifyPersonalInfo_salary" name="modifyPersonalInfo_salary">
-            <input type="submit" value="Submit changes">
+            <input type="submit" value="Submit changes" name="modifyPersonalInfo">
         </form>
     <br>
 {% endblock %}
