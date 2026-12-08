@@ -111,7 +111,7 @@ def browse(headers = None, data = None):
 #Student's page procedures
 
 @app.route('/student/', methods = ['Post','Get'])
-def takes_enroll():
+def student():
     if request.method == 'POST':
         if "takes_enroll" in request.form:
             stu_id=request.form['te_stu_id']
@@ -136,12 +136,34 @@ def takes_enroll():
             fetch_procedure_results(cursor,'takes_drop',[stu_id, course_id, sec_id, sem, year,grade])
             return render_template('student.html', data=studentUser)
         if "takes_view_student_classes" in request.form:
-            stu_id=request.form['tvsc_stu_id']
+            stu_id=request.form['tvsc_id']
             sem=request.form['tvsc_sem']
             connector = get_db_conn()
             cursor = connector.cursor(dictionary=True)
             data_=fetch_procedure_results(cursor,'takes_view_student_classes',[stu_id, sem])
             return render_template('student_display.html', data=data_)
+        if "section_read" in request.form:
+            course_id=request.form['sr_course_id']
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            data_=fetch_procedure_results(cursor,'section_read',[course_id])
+            return render_template('student_display.html', data=data_)
+        if "advisor_read_student" in request.form:
+            stu_id=request.form['ars_stu_id']
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            data_=fetch_procedure_results(cursor,'advisor_read_student',[stu_id])
+            return render_template('student_display.html', data=data_)
+        if "student_update" in request.form:
+            stu_id=request.form['su_stu_id']
+            name_first=request.form['su_name_first']
+            name_last=request.form['su_name_last']
+            dept=request.form['su_dept_name']
+            credits=request.form['su_tot_cred']
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            fetch_procedure_results(cursor,'student_update',[stu_id, name_first, name_last, dept, credits])
+            return render_template('student.html', data=studentUser)
 
 @app.route('/teacher/', methods =['Post', 'Get'])
 def teacher():

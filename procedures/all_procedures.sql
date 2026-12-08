@@ -213,6 +213,13 @@ BEGIN
     s_ID = student.ID ;
 END//
 
+DROP PROCEDURE IF EXISTS `student_update`//
+CREATE PROCEDURE `student_update`(s_ID varchar(5),fName varchar(20), lName varchar(20), deptName varchar(20), creds decimal(3,0) )
+BEGIN
+    UPDATE student SET
+    name_first = fName AND name_last = lName AND dept_name = deptName AND tot_cred = creds WHERE student.ID = s_ID;
+END//
+
 DROP PROCEDURE IF EXISTS `student_drop`//
 CREATE PROCEDURE `student_drop`(s_ID varchar(5), fName varchar(20), lName varchar(20), deptName varchar(20), creds decimal(3,0))
 BEGIN
