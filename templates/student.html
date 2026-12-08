@@ -62,8 +62,33 @@
     <br>
      <form action="/student/" method="post">
                 <label for="sr_course_id">ID:</label> 
-                    <input type="text" id="tvsc_stu_id" name="tvsc_stu_id" value=""> 
+                    <input type="text" id="sr_course_id" name="sr_course_id" value=""> 
             
             <input type="submit" value="See" name="section_read">
+        </form>
+    <br>
+    <h5>check advisor by student id</h5>
+    <br>
+     <form action="/student/" method="post">
+                <label for="ars_stu_id">ID:</label> 
+                    <input type="text" id="ars_stu_id" name="ars_stu_id" value=""> 
+            
+            <input type="submit" value="See" name="advisor_read_student">
+        </form>
+    <br>
+    <h5>modify info</h5>
+    <br>
+     <form action="/student/" method="post">
+                <label for="su_stu_id">ID(unchangable):</label> 
+                    <input type="text" id="su_stu_id" name="su_stu_id" value=""> 
+                <label for="su_name_first">First name:</label> 
+                    <input type="text" id="su_name_first" name="su_name_first" value=""> 
+                 <label for="su_name_last">Last name:</label> 
+                    <input type="text" id="su_name_last" name="su_name_last" value="">
+                 <label for="su_dept_name">Department:</label> 
+                    <input type="text" id="su_dept_name" name="su_dept_name" value="">
+                 <label for="su_tot_cred">Credits:</label> 
+                    <input type="number" id="su_tot_cred" name="su_tot_cred" value="">
+            <input type="submit" value="Update" name="student_update">
         </form>
 {% endblock %}
