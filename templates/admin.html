@@ -1,7 +1,769 @@
-{% extends  '/include/layout.html' %}
-{% block content %}
-    <h1> {{ data[0] }} </h1>
 
-    <p>Hello {{ data[0] }}</p>
-  
+{% extends '/include/layout.html' %}
+{% block content %}
+
+
+    {% if showBrowser %}
+        {% include 'browse.html' %}
+    {% endif %}
+    <!-- COURSE -->
+
+    <h2>Course</h2>
+
+        <h5>Add Course</h5>
+<form action="/admin_home/" id="addCourse" name="addCourse" method="POST">
+        <input type="hidden" name="action" value="addCourse">
+
+        <label for="addCourse_course_ID">Course ID:</label>
+        <input type="text" id="addCourse_course_ID" name="course_ID">
+
+        <label for="addCourse_title">Course Title:</label>
+        <input type="text" id="addCourse_title" name="title">
+
+        <label for="addCourse_dept_name">Department:</label>
+        <input type="text" id="addCourse_dept_name" name="dept_name">
+
+        <label for="addCourse_credits">Credits:</label>
+        <input type="number" id="addCourse_credits" name="credits">
+
+        <button type="submit">Add Course</button>
+    </form>
+
+    <br><br>
+
+        <h5>View Course</h5>
+<form action="/admin_home/" id="viewCourse" name="viewCourse" method="GET">
+        <input type="hidden" name="action" value="viewCourse">
+        <!-- <label for="viewCourse_course_ID">Course ID:</label>
+        <input type="text" id="viewCourse_course_ID" name="course_ID"> -->
+
+        <button type="submit">View Courses</button>
+    </form>
+
+    <br><br>
+
+        <h5>Update Course</h5>
+<form action="/admin_home/" id="updateCourse" name="updateCourse" method="POST">
+        <input type="hidden" name="action" value="updateCourse">
+
+        <label for="updateCourse_course_ID">Course ID:</label>
+        <input type="text" id="updateCourse_course_ID" name="course_ID">
+
+        <label for="updateCourse_title">New Course Title:</label>
+        <input type="text" id="updateCourse_title" name="title">
+
+        <label for="updateCourse_dept_name">New Department:</label>
+        <input type="text" id="updateCourse_dept_name" name="dept_name">
+
+        <label for="updateCourse_credits">New Credits:</label>
+        <input type="number" id="updateCourse_credits" name="credits">
+
+        <button type="submit">Update Course</button>
+    </form>
+
+    <br><br>
+
+        <h5>Delete Course</h5>
+<form action="/admin_home/" id="deleteCourse" name="deleteCourse" method="POST">
+        <input type="hidden" name="action" value="deleteCourse">
+
+        <label for="deleteCourse_course_ID">Course ID:</label>
+        <input type="text" id="deleteCourse_course_ID" name="course_ID">
+
+        <button type="submit">Delete Course</button>
+    </form>
+
+    <hr>
+
+    <!-- SECTION -->
+
+    <h2>Section</h2>
+
+        <h5>Add Section</h5>
+<form action="/admin_home/" id="addSection" name="addSection" method="POST">
+        <input type="hidden" name="action" value="addSection">
+
+        <label for="addSection_course_ID">Course ID:</label>
+        <input type="text" id="addSection_course_ID" name="course_ID">
+
+        <label for="addSection_sec_ID">Section ID:</label>
+        <input type="text" id="addSection_sec_ID" name="sec_ID">
+
+        <label for="addSection_semester">Semester:</label>
+        <input type="text" id="addSection_semester" name="semester">
+
+        <label for="addSection_year">Year:</label>
+        <input type="number" id="addSection_year" name="year">
+
+        <label for="addSection_building">Building:</label>
+        <input type="text" id="addSection_building" name="building">
+
+        <label for="addSection_room_num">Room number:</label>
+        <input type="text" id="addSection_room_num" name="room_num">
+
+        <label for="addSection_time_slot_ID">Time slot:</label>
+        <input type="text" id="addSection_time_slot_ID" name="time_slot_ID">
+
+        <button type="submit">Add Section</button>
+    </form>
+
+    <br><br>
+
+        <h5>View Section</h5>
+<form action="/admin_home/" id="viewSection" name="viewSection" method="GET">
+    <input type="hidden" name="action" value="viewSection">
+        <label for="viewSection_course_ID">Course ID:</label>
+        <input type="text" id="viewSection_course_ID" name="course_ID">
+<!-- 
+        <label for="viewSection_sec_ID">Section ID:</label>
+        <input type="text" id="viewSection_sec_ID" name="sec_ID">
+
+        <label for="viewSection_semester">Semester:</label>
+        <input type="text" id="viewSection_semester" name="semester">
+
+        <label for="viewSection_year">Year:</label>
+        <input type="number" id="viewSection_year" name="year"> -->
+
+        <button type="submit">View Section</button>
+    </form>
+
+    <br><br>
+
+        <h5>Update Section</h5>
+<form action="/admin_home/" id="updateSection" name="updateSection" method="POST">
+        <input type="hidden" name="action" value="updateSection">
+
+        <label for="updateSection_course_ID">Course ID:</label>
+        <input type="text" id="updateSection_course_ID" name="course_ID">
+
+        <label for="updateSection_sec_ID">Section ID:</label>
+        <input type="text" id="updateSection_sec_ID" name="sec_ID">
+
+        <label for="updateSection_semester">Semester:</label>
+        <input type="text" id="updateSection_semester" name="semester">
+
+        <label for="updateSection_year">Year:</label>
+        <input type="number" id="updateSection_year" name="year">
+
+        <label for="updateSection_building">New Building:</label>
+        <input type="text" id="updateSection_building" name="building">
+
+        <label for="updateSection_room_num">New Room Number:</label>
+        <input type="text" id="updateSection_room_num" name="room_num">
+
+        <label for="updateSection_time_slot_ID">New Time Slot:</label>
+        <input type="text" id="updateSection_time_slot_ID" name="time_slot_ID">
+
+        <button type="submit">Update Section</button>
+    </form>
+
+    <br><br>
+
+        <h5>Delete Section</h5>
+<form action="/admin_home/" id="deleteSection" name="deleteSection" method="POST">
+        <input type="hidden" name="action" value="deleteSection">
+
+        <label for="deleteSection_course_ID">Course ID:</label>
+        <input type="text" id="deleteSection_course_ID" name="course_ID">
+
+        <label for="deleteSection_sec_ID">Section ID:</label>
+        <input type="text" id="deleteSection_sec_ID" name="sec_ID">
+
+        <label for="deleteSection_semester">Semester:</label>
+        <input type="text" id="deleteSection_semester" name="semester">
+
+        <label for="deleteSection_year">Year:</label>
+        <input type="number" id="deleteSection_year" name="year">
+
+        <button type="submit">Delete Section</button>
+    </form>
+
+    <hr>
+
+    <!-- DEPARTMENT -->
+
+    <h2>Department</h2>
+
+        <h5>Add Department</h5>
+<form action="/admin_home/" id="addDepartment" name="addDepartment" method="POST">
+        <input type="hidden" name="action" value="addDepartment">
+
+        <label for="addDepartment_dept_name">Department Name:</label>
+        <input type="text" id="addDepartment_dept_name" name="dept_name">
+
+        <label for="addDepartment_building">Building:</label>
+        <input type="text" id="addDepartment_building" name="building">
+
+        <label for="addDepartment_budget">Budget:</label>
+        <input type="number" step="any" id="addDepartment_budget" name="budget">
+
+        <button type="submit">Add Department</button>
+    </form>
+
+    <br><br>
+
+        <h5>View Department</h5>
+<form action="/admin_home/" id="viewDepartment" name="viewDepartment" method="GET">
+        <input type="hidden" name="action" value="viewDepartment">
+        <label for="viewDepartment_dept_name">Department Name:</label>
+        <input type="text" id="viewDepartment_dept_name" name="dept_name">
+
+        <button type="submit">View Department</button>
+    </form>
+
+    <br><br>
+
+        <h5>Update Department</h5>
+<form action="/admin_home/" id="updateDepartment" name="updateDepartment" method="POST">
+        <input type="hidden" name="action" value="updateDepartment">
+
+        <label for="updateDepartment_old_dept_name">Old Dept. Name:</label>
+        <input type="text" id="updateDepartment_dept_name" name="old_dept_name">
+
+        <label for="updateDepartment_dept_name">Department Name:</label>
+        <input type="text" id="updateDepartment_dept_name" name="dept_name">
+
+        <label for="updateDepartment_building">New Building:</label>
+        <input type="text" id="updateDepartment_building" name="building">
+
+        <label for="updateDepartment_budget">New Budget:</label>
+        <input type="number" step="any" id="updateDepartment_budget" name="budget">
+
+        <button type="submit">Update Department</button>
+    </form>
+
+    <br><br>
+
+        <h5>Delete Department</h5>
+<form action="/admin_home/" id="deleteDepartment" name="deleteDepartment" method="POST">
+        <input type="hidden" name="action" value="deleteDepartment">
+
+        <label for="deleteDepartment_dept_name">Department Name:</label>
+        <input type="text" id="deleteDepartment_dept_name" name="dept_name">
+
+        <button type="submit">Delete Department</button>
+    </form>
+
+    <hr>
+
+    <!-- INSTRUCTOR -->
+
+    <h2>Instructor</h2>
+
+        <h5>Add Instructor</h5>
+<form action="/admin_home/" id="addInstructor" name="addInstructor" method="POST">
+        <input type="hidden" name="action" value="addInstructor">
+
+        <label for="addInstructor_ID">Instructor ID:</label>
+        <input type="text" id="addInstructor_ID" name="ID">
+
+        <label for="addInstructor_name_first">First Name:</label>
+        <input type="text" id="addInstructor_name_first" name="name_first">
+
+        <label for="addInstructor_name_last">Last Name:</label>
+        <input type="text" id="addInstructor_name_last" name="name_last">
+
+        <label for="addInstructor_dept_name">Department:</label>
+        <input type="text" id="addInstructor_dept_name" name="dept_name">
+
+        <label for="addInstructor_salary">Salary:</label>
+        <input type="number" step="any" id="addInstructor_salary" name="salary">
+
+        <button type="submit">Add Instructor</button>
+    </form>
+
+    <br><br>
+
+        <h5>View Instructor</h5>
+<form action="/admin_home/" id="viewInstructor" name="viewInstructor" method="GET">
+        <input type="hidden" name="action" value="viewInstructor">
+        <label for="viewInstructor_ID">Instructor ID:</label>
+        <input type="text" id="viewInstructor_ID" name="ID">
+
+        <button type="submit">View Instructor</button>
+    </form>
+
+    <br><br>
+
+        <h5>Update Instructor</h5>
+<form action="/admin_home/" id="updateInstructor" name="updateInstructor" method="POST">
+        <input type="hidden" name="action" value="updateInstructor">
+
+        <label for="updateInstructor_ID">Instructor ID:</label>
+        <input type="text" id="updateInstructor_ID" name="ID">
+
+        <label for="updateInstructor_name_first">New First Name:</label>
+        <input type="text" id="updateInstructor_name_first" name="name_first">
+
+        <label for="updateInstructor_name_last">New Last Name:</label>
+        <input type="text" id="updateInstructor_name_last" name="name_last">
+
+        <label for="updateInstructor_dept_name">New Department:</label>
+        <input type="text" id="updateInstructor_dept_name" name="dept_name">
+
+        <label for="updateInstructor_salary">New Salary:</label>
+        <input type="number" step="any" id="updateInstructor_salary" name="salary">
+
+        <button type="submit">Update Instructor</button>
+    </form>
+
+    <br><br>
+
+        <h5>Delete Instructor</h5>
+<form action="/admin_home/" id="deleteInstructor" name="deleteInstructor" method="POST">
+        <input type="hidden" name="action" value="deleteInstructor">
+
+        <label for="deleteInstructor_ID">Instructor ID:</label>
+        <input type="text" id="deleteInstructor_ID" name="ID">
+
+        <button type="submit">Delete Instructor</button>
+    </form>
+
+    <hr>
+
+    <!-- STUDENT -->
+
+    <h2>Student</h2>
+
+        <h5>Add Student</h5>
+<form action="/admin_home/" id="addStudent" name="addStudent" method="POST">
+        <input type="hidden" name="action" value="addStudent">
+
+        <label for="addStudent_ID">Student ID:</label>
+        <input type="text" id="addStudent_ID" name="ID">
+
+        <label for="addStudent_name_first">First Name:</label>
+        <input type="text" id="addStudent_name_first" name="name_first">
+
+        <label for="addStudent_name_last">Last Name:</label>
+        <input type="text" id="addStudent_name_last" name="name_last">
+
+        <label for="addStudent_dept_name">Department:</label>
+        <input type="text" id="addStudent_dept_name" name="dept_name">
+
+        <label for="addStudent_tot_cred">Total Credits:</label>
+        <input type="number" id="addStudent_tot_cred" name="tot_cred">
+
+        <button type="submit">Add Student</button>
+    </form>
+
+    <br><br>
+
+        <h5>View Student</h5>
+<form action="/admin_home/" id="viewStudent" name="viewStudent" method="GET">
+        <input type="hidden" name="action" value="viewStudent">
+        <label for="viewStudent_ID">Student ID:</label>
+        <input type="text" id="viewStudent_ID" name="ID">
+
+        <button type="submit">View Student</button>
+    </form>
+
+    <br><br>
+
+        <h5>Update Student</h5>
+<form action="/admin_home/" id="updateStudent" name="updateStudent" method="POST">
+        <input type="hidden" name="action" value="updateStudent">
+
+        <label for="updateStudent_ID">Student ID:</label>
+        <input type="text" id="updateStudent_ID" name="ID">
+
+        <label for="updateStudent_name_first">New First Name:</label>
+        <input type="text" id="updateStudent_name_first" name="name_first">
+
+        <label for="updateStudent_name_last">New Last Name:</label>
+        <input type="text" id="updateStudent_name_last" name="name_last">
+
+        <label for="updateStudent_dept_name">New Department:</label>
+        <input type="text" id="updateStudent_dept_name" name="dept_name">
+
+        <label for="updateStudent_tot_cred">New Total Credits:</label>
+        <input type="number" id="updateStudent_tot_cred" name="tot_cred">
+
+        <button type="submit">Update Student</button>
+    </form>
+
+    <br><br>
+
+        <h5>Delete Student</h5>
+<form action="/admin_home/" id="deleteStudent" name="deleteStudent" method="POST">
+        <input type="hidden" name="action" value="deleteStudent">
+
+        <label for="deleteStudent_ID">Student ID:</label>
+        <input type="text" id="deleteStudent_ID" name="ID">
+
+        <button type="submit">Delete Student</button>
+    </form>
+
+    <hr>
+
+    <!-- PREREQUISITE -->
+
+    <h2>Prerequisite</h2>
+
+        <h5>Add Prereq</h5>
+<form action="/admin_home/" id="addPrereq" name="addPrereq" method="POST">
+        <input type="hidden" name="action" value="addPrereq">
+
+        <label for="addPrereq_course_ID">Course ID:</label>
+        <input type="text" id="addPrereq_course_ID" name="course_ID">
+
+        <label for="addPrereq_prereq_ID">Prerequisite Course ID:</label>
+        <input type="text" id="addPrereq_prereq_ID" name="prereq_ID">
+
+        <button type="submit">Add Prerequisite</button>
+    </form>
+
+    <br><br>
+
+        <h5>View Prereq</h5>
+    <form action="/admin_home/" id="viewPrereq" name="viewPrereq" method="GET">
+        <input type="hidden" name="action" value="viewPrereq">
+        <label for="viewPrereq_course_ID">Course ID:</label>
+        <input type="text" id="viewPrereq_course_ID" name="course_ID">
+
+        <button type="submit">View Prerequisite</button>
+    </form>
+
+    <br><br>
+
+        <h5>Update Prereq</h5>
+<form action="/admin_home/" id="updatePrereq" name="updatePrereq" method="POST">
+        <input type="hidden" name="action" value="updatePrereq">
+
+        <label for="updatePrereq_course_ID">Course ID:</label>
+        <input type="text" id="updatePrereq_course_ID" name="course_ID">
+
+        <label for="updatePrereq_new_prereq_ID">New Prerequisite ID:</label>
+        <input type="text" id="updatePrereq_new_prereq_ID" name="new_prereq_ID">
+
+        <button type="submit">Update Prerequisite</button>
+    </form>
+
+    <br><br>
+
+        <h5>Delete Prereq</h5>
+<form action="/admin_home/" id="deletePrereq" name="deletePrereq" method="POST">
+        <input type="hidden" name="action" value="deletePrereq">
+
+        <label for="deletePrereq_course_ID">Course ID:</label>
+        <input type="text" id="deletePrereq_course_ID" name="course_ID">
+
+        <label for="deletePrereq_prereq_ID">Prerequisite Course ID:</label>
+        <input type="text" id="deletePrereq_prereq_ID" name="prereq_ID">
+
+        <button type="submit">Delete Prerequisite</button>
+    </form>
+
+    <hr>
+
+    <!-- TAKES -->
+
+    <h2>Takes</h2>
+
+        <h5>Add Takes</h5>
+<form action="/admin_home/" id="addTakes" name="addTakes" method="POST">
+        <input type="hidden" name="action" value="addTakes">
+
+        <label for="addTakes_student_ID">Student ID:</label>
+        <input type="text" id="addTakes_student_ID" name="student_ID">
+
+        <label for="addTakes_course_ID">Course ID:</label>
+        <input type="text" id="addTakes_course_ID" name="course_ID">
+
+        <label for="addTakes_sec_ID">Section ID:</label>
+        <input type="text" id="addTakes_sec_ID" name="sec_ID">
+
+        <label for="addTakes_semester">Semester:</label>
+        <input type="text" id="addTakes_semester" name="semester">
+
+        <label for="addTakes_year">Year:</label>
+        <input type="number" id="addTakes_year" name="year">
+
+        <label for="addTakes_grade">Grade:</label>
+        <input type="text" id="addTakes_grade" name="grade">
+
+        <button type="submit">Add Enrollment</button>
+    </form>
+
+    <br><br>
+
+        <h5>View Takes</h5>
+    <form action="/admin_home/" id="viewTakes" name="viewTakes" method="GET">
+        <input type="hidden" name="action" value="viewTakes">
+        <label for="viewTakes_student_ID">Student ID:</label>
+        <input type="text" id="viewTakes_student_ID" name="student_ID">
+
+        <label for="viewTakes_sem">Semester:</label>
+        <input type="text" id="viewTakes_semester" name="semester">
+
+        <button type="submit">View Enrollment</button>
+    </form>
+
+    <br><br>
+
+        <h5>Update Takes</h5>
+        <form action="/admin_home/" id="updateTakes" name="updateTakes" method="POST">
+        <input type="hidden" name="action" value="updateTakes">
+
+        <label for="updateTakes_student_ID">Student ID:</label>
+        <input type="text" id="updateTakes_student_ID" name="student_ID">
+
+        <label for="updateTakes_course_ID">Old Course ID:</label>
+        <input type="text" id="updateTakes_course_ID" name="old_course_ID">
+
+        <label for="updateTakes_course_ID">New Course ID:</label>
+        <input type="text" id="updateTakes_course_ID" name="new_course_ID">
+
+        <label for="updateTakes_sec_ID">Section ID:</label>
+        <input type="text" id="updateTakes_sec_ID" name="sec_ID">
+
+        <label for="updateTakes_semester">Semester:</label>
+        <input type="text" id="updateTakes_semester" name="semester">
+
+        <label for="updateTakes_year">Year:</label>
+        <input type="number" id="updateTakes_year" name="year">
+
+        <label for="updateTakes_grade">New Grade:</label>
+        <input type="text" id="updateTakes_grade" name="grade">
+
+        <button type="submit">Update Enrollment</button>
+    </form>
+
+    <br><br>
+
+        <h5>Delete Takes</h5>
+<form action="/admin_home/" id="deleteTakes" name="deleteTakes" method="POST">
+        <input type="hidden" name="action" value="deleteTakes">
+
+        <label for="deleteTakes_student_ID">Student ID:</label>
+        <input type="text" id="deleteTakes_student_ID" name="student_ID">
+
+        <label for="deleteTakes_course_ID">Course ID:</label>
+        <input type="text" id="deleteTakes_course_ID" name="course_ID">
+
+        <label for="deleteTakes_sec_ID">Section ID:</label>
+        <input type="text" id="deleteTakes_sec_ID" name="sec_ID">
+
+        <label for="deleteTakes_semester">Semester:</label>
+        <input type="text" id="deleteTakes_semester" name="semester">
+
+        <label for="deleteTakes_year">Year:</label>
+        <input type="number" id="deleteTakes_year" name="year">
+
+        <button type="submit">Delete Enrollment</button>
+    </form>
+
+    <hr>
+
+    <!-- TEACHES -->
+
+    <h2>Teaches</h2>
+
+        <h5>Add Teaches</h5>
+<form action="/admin_home/" id="addTeaches" name="addTeaches" method="POST">
+        <input type="hidden" name="action" value="addTeaches">
+
+        <label for="addTeaches_instructor_ID">Instructor ID:</label>
+        <input type="text" id="addTeaches_instructor_ID" name="instructor_ID">
+
+        <label for="addTeaches_course_ID">Course ID:</label>
+        <input type="text" id="addTeaches_course_ID" name="course_ID">
+
+        <label for="addTeaches_sec_ID">Section ID:</label>
+        <input type="text" id="addTeaches_sec_ID" name="sec_ID">
+
+        <label for="addTeaches_semester">Semester:</label>
+        <input type="text" id="addTeaches_semester" name="semester">
+
+        <label for="addTeaches_year">Year:</label>
+        <input type="number" id="addTeaches_year" name="year">
+
+        <button type="submit">Add Teaching Assignment</button>
+    </form>
+
+    <br><br>
+
+        <h5>View Teaches</h5>
+<form action="/admin_home/" id="viewTeaches" name="viewTeaches" method="GET">
+        <input type="hidden" name="action" value="viewTeaches">
+        <button type="submit">View Teaching Assignments</button>
+    </form>
+
+    <br><br>
+
+        <h5>Update Teaches</h5>
+<form action="/admin_home/" id="updateTeaches" name="updateTeaches" method="POST">
+        <input type="hidden" name="action" value="updateTeaches">
+
+        <label for="updateTeaches_instructor_ID">Instructor ID:</label>
+        <input type="text" id="updateTeaches_instructor_ID" name="instructor_ID">
+
+        <label for="updateTeaches_course_ID">Course ID:</label>
+        <input type="text" id="updateTeaches_course_ID" name="course_ID">
+
+        <label for="updateTeaches_sec_ID">Section ID:</label>
+        <input type="text" id="updateTeaches_sec_ID" name="sec_ID">
+
+        <label for="updateTeaches_semester">Semester:</label>
+        <input type="text" id="updateTeaches_semester" name="semester">
+
+        <label for="updateTeaches_year">Year:</label>
+        <input type="number" id="updateTeaches_year" name="year">
+
+        <label for="updateTeaches_new_course_ID">New Course ID:</label>
+        <input type="text" id="updateTeaches_new_course_ID" name="new_course_ID">
+
+        <button type="submit">Update Teaching Assignment</button>
+    </form>
+
+    <br><br>
+
+        <h5>Delete Teaches</h5>
+<form action="/admin_home/" id="deleteTeaches" name="deleteTeaches" method="POST">
+        <input type="hidden" name="action" value="deleteTeaches">
+
+        <label for="deleteTeaches_instructor_ID">Instructor ID:</label>
+        <input type="text" id="deleteTeaches_instructor_ID" name="instructor_ID">
+
+        <label for="deleteTeaches_course_ID">Course ID:</label>
+        <input type="text" id="deleteTeaches_course_ID" name="course_ID">
+
+        <label for="deleteTeaches_sec_ID">Section ID:</label>
+        <input type="text" id="deleteTeaches_sec_ID" name="sec_ID">
+
+        <label for="deleteTeaches_semester">Semester:</label>
+        <input type="text" id="deleteTeaches_semester" name="semester">
+
+        <label for="deleteTeaches_year">Year:</label>
+        <input type="number" id="deleteTeaches_year" name="year">
+
+        <button type="submit">Delete Teaching Assignment</button>
+    </form>
+
+    <hr>
+
+    <!-- TIME SLOT -->
+
+    <h2>Time Slot</h2>
+
+        <h5>Add Time Slot</h5>
+<form action="/admin_home/" id="addTimeSlot" name="addTimeSlot" method="POST">
+        <input type="hidden" name="action" value="addTimeSlot">
+
+        <label for="addTimeSlot_time_slot_ID">Time Slot ID:</label>
+        <input type="text" id="addTimeSlot_time_slot_ID" name="time_slot_ID">
+
+        <label for="addTimeSlot_day">Day:</label>
+        <input type="text" id="addTimeSlot_day" name="day">
+
+        <label for="addTimeSlot_start_hr">Start Hour:</label>
+        <input type="number" id="addTimeSlot_start_hr" name="start_hr">
+
+        <label for="addTimeSlot_start_min">Start Minute:</label>
+        <input type="number" id="addTimeSlot_start_min" name="start_min">
+
+        <label for="addTimeSlot_end_hr">End Hour:</label>
+        <input type="number" id="addTimeSlot_end_hr" name="end_hr">
+
+        <label for="addTimeSlot_end_min">End Minute:</label>
+        <input type="number" id="addTimeSlot_end_min" name="end_min">
+
+        <button type="submit">Add Time Slot</button>
+    </form>
+
+    <br><br>
+
+        <h5>View Time Slot</h5>
+<form action="/admin_home/" id="viewTimeSlot" name="viewTimeSlot" method="GET">
+        <input type="hidden" name="action" value="viewTimeSlot">
+
+        <label for="viewTimeSlot_time_slot_ID">Time Slot ID:</label>
+        <input type="text" id="viewTimeSlot_time_slot_ID" name="time_slot_ID">
+
+        <label for="viewTimeSlot_day">Day:</label>
+        <input type="text" id="viewTimeSlot_day" name="day">
+
+        <label for="viewTimeSlot_start_hr">Start Hour:</label>
+        <input type="number" id="viewTimeSlot_start_hr" name="start_hr">
+
+        <label for="viewTimeSlot_start_min">Start Minute:</label>
+        <input type="number" id="viewTimeSlot_start_min" name="start_min">
+
+        <button type="submit">View Time Slot</button>
+    </form>
+
+    <br><br>
+
+        <h5>Update Time Slot</h5>
+<form action="/admin_home/" id="updateTimeSlot" name="updateTimeSlot" method="POST">
+        <input type="hidden" name="action" value="updateTimeSlot">
+
+        <label for="updateTimeSlot_time_slot_ID">Time Slot ID:</label>
+        <input type="text" id="updateTimeSlot_time_slot_ID" name="time_slot_ID">
+
+        <label for="updateTimeSlot_day">Day:</label>
+        <input type="text" id="updateTimeSlot_day" name="day">
+
+        <label for="updateTimeSlot_start_hr">Start Hour:</label>
+        <input type="number" id="updateTimeSlot_start_hr" name="start_hr">
+
+        <label for="updateTimeSlot_start_min">Start Minute:</label>
+        <input type="number" id="updateTimeSlot_start_min" name="start_min">
+
+        <label for="updateTimeSlot_end_hr">New End Hour:</label>
+        <input type="number" id="updateTimeSlot_end_hr" name="end_hr">
+
+        <label for="updateTimeSlot_end_min">New End Minute:</label>
+        <input type="number" id="updateTimeSlot_end_min" name="end_min">
+
+        <button type="submit">Update Time Slot</button>
+    </form>
+
+    <br><br>
+
+        <h5>Delete Time Slot</h5>
+<form action="/admin_home/" id="deleteTimeSlot" name="deleteTimeSlot" method="POST">
+        <input type="hidden" name="action" value="deleteTimeSlot">
+
+        <label for="deleteTimeSlot_time_slot_ID">Time Slot ID:</label>
+        <input type="text" id="deleteTimeSlot_time_slot_ID" name="time_slot_ID">
+
+        <label for="deleteTimeSlot_day">Day:</label>
+        <input type="text" id="deleteTimeSlot_day" name="day">
+
+        <label for="deleteTimeSlot_start_hr">Start Hour:</label>
+        <input type="number" id="deleteTimeSlot_start_hr" name="start_hr">
+
+        <label for="deleteTimeSlot_start_min">Start Minute:</label>
+        <input type="number" id="deleteTimeSlot_start_min" name="start_min">
+
+        <button type="submit">Delete Time Slot</button>
+    </form>
+
+     <br>
+
+     <h5>Modify your information</h5>
+    <!-- Modify personal info [excluding ID] -->
+        <form action="/admin_home/" id="modifyPersonalInfo" name="modifyPersonalInfo" method="POST">
+            <input type="hidden" name="action" value="modifyPersonalInfo">
+
+            <label for="modifyPersonalInfo_ID">Your ID: </label>
+            <input type="text" id="modifyPersonalInfo_ID" name="modifyPersonalInfo_ID">
+
+
+            <label for="modifyPersonalInfo_fname">Change first name: </label>
+            <input type="text" id="modifyPersonalInfo_fname" name="modifyPersonalInfo_fname">
+
+            <label for="modifyPersonalInfo_lname">Change last name: </label>
+            <input type="text" id="modifyPersonalInfo_lname" name="modifyPersonalInfo_lname">
+            
+            
+            <label for="modifyPersonalInfo_dept">Change department:</label>            
+            <input type="text" id="modifyPersonalInfo_dept" name="modifyPersonalInfo_dept">
+            <label for="modifyPersonalInfo_salary">Change salary: </label>
+            <input type="number" id="modifyPersonalInfo_salary" name="modifyPersonalInfo_salary">
+            <input type="submit" value="Submit changes" name="modifyPersonalInfo">
+        </form>
+    <br>
+
 {% endblock %}
