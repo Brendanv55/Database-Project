@@ -126,6 +126,70 @@ def takes_enroll():
         #cursor.execute('''CALL search_id({})'''.format(stu_id))
         return render_template('student.html', data=studentUser)
 
+@app.route('/teacher/', methods =['Post', 'Get'])
+def teacher():
+    if request.method == 'GET':
+        return render_template('teacher.html', data = teacherUser)
+    if request.method == 'POST':
+        if "submitGrade" in request.form:
+            studentID_ = request.form['submitGrade_studentID']
+            courseID_ = request.form['submitGrade_courseID']
+            secID_ = request.form['submitGrade_secID']
+            semester_ = request.form['submitGrade_semester']
+            year_ = request.form['submitGrade_year']
+            newGrade_ = request.form['submitGrade_newGrade']
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            data_ = fetch_procedure_results(cursor, 'takes_update_grade', [studentID_, courseID_, secID_, semester_, year_, newGrade_])
+            return render_template('teacher.html', data= teacherUser)
+        elif "addAdvisor" in request.form:
+            studentID_ = request.form['addAdvisor_studentID']
+            advisorID_ = request.form['addAdvisor_instructorID']
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            data_ = fetch_procedure_results(cursor, 'advisor_create', [studentID_, advisorID_])
+            return render_template('teacher.html', data= teacherUser)
+        elif "modifyPrereq" in request.form:
+            courseID_ = request.form['modifyPrereq_courseID']
+            prereqID_ = request.form['modifyPrereq_prereqID']
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            data_ = fetch_procedure_results(cursor, 'prereq_create', [courseID_, prereqID_])
+            return render_template('teacher.html', data= teacherUser)
+        elif "removeStudent" in request.form:
+            studentID_ = request.form['removeStudent_studentID']
+            courseID_ = request.form['removeStudent_courseID']
+            secID_ = request.form['removeStudent_secID']
+            semester_ = request.form['removeStudent_semester']
+            year_ = request.form['removeStudent_year']
+            newGrade_ = request.form['removeStudent_newGrade']
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            data_ = fetch_procedure_results(cursor, 'takes_drop', [studentID_, courseID_, secID_, semester_, year_, newGrade_])
+            return render_template('teacher.html', data= teacherUser)
+        elif "checkRoster" in request.form:
+            courseID_ = request.form['checkRoster_courseID']
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            data_ = fetch_procedure_results(cursor, 'takes_one_class', [courseID_])
+            return render_template('teacherCourseRoster.html', data= data_)
+        elif "checkSection" in request.form:
+            semester_ = request.form['checkSection_semester']
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            data_ = fetch_procedure_results(cursor, 'section_by_semester', [semester_])
+            return render_template('teacherCourseRoster.html', data= data_)
+        elif "modifyPersonalInfo" in request.form:
+            id_ = request.form['modifyPersonalInfo_ID']
+            name_ = request.form['modifyPersonalInfo_name']
+            dept_ = request.form['modifyPersonalInfo_dept']
+            salary_ = request.form['modifyPersonalInfo_salary']
+            cursor = connector.cursor(dictionary=True)
+            data_ = fetch_procedure_results(cursor, 'instructor_update', [id_, name_, dept_, salary_])
+            return render_template('teacher.html', data= teacherUser)
+        else:
+            return render_template('teacher.html', data= teacherUser)
+
 
 if __name__ == "__main__":
     app.run(debug=True) 
