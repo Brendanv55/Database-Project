@@ -3,16 +3,67 @@
     <h1> {{ data[0] }} </h1>
 
     <p>Hello {{ data[0] }}</p>
-    <form action="/takes_enroll/" method="post">
-                <label for="stu_id">ID:</label><br>
-                    <input type="text" id="stu_id" name="stu_id" value=""><br>
-                <label for="course_id">Course ID:</label><br>
-                    <input type="text" id="course_id" name="course_id" value=""><br>
-                <label for="sec_id">Section ID:</label><br>
-                     <input type="text" id="sec_id" name="sec_id" value=""><br>
-                <label for="sem">Semester:</label><br>
-                    <input type="text" id="sem" name="sem" value=""><br>
-                <input type="submit" value="Insert">
+    <h5>register for class</h5>
+    <br>
+    <form action="/student/" method="post">
+                <label for="stu_id">ID:</label>
+                    <input type="text" id="te_stu_id" name="te_stu_id" value="">
+                <label for="te_course_id">Course ID:</label> 
+                    <input type="text" id="te_course_id" name="te_course_id" value=""> 
+                <label for="te_sec_id">Section ID:</label> 
+                     <input type="text" id="te_sec_id" name="te_sec_id" value=""> 
+                <label for="sem">Semester:</label> 
+                    <select name="te_sem" id="td_sem">
+                        <option value="Spring"> Spring</option>
+                        <option value="Summer"> Summer</option>
+                        <option value="Fall"> Fall</option>
+                        <option value="Winter"> Winter</option>
+                    </select>
+                <input type="submit" value="Insert" name="takes_enroll">
             </form> 
-  
+    <br>
+    <h5>drop class</h5>
+    <br>
+     <form action="/student/" method="post">
+                <label for="td_stu_id">ID:</label> 
+                    <input type="text" id="td_stu_id" name="td_stu_id" value=""> 
+                <label for="td_course_id">Course ID:</label> 
+                    <input type="text" id="td_course_id" name="td_course_id" value=""> 
+                <label for="td_sec_id">Section ID:</label> 
+                     <input type="text" id="td_sec_id" name="td_sec_id" value=""> 
+                <label for="td_sem">Semester:</label> 
+                    <select name="td_sem" id="td_sem">
+                        <option value="Spring"> Spring</option>
+                        <option value="Summer"> Summer</option>
+                        <option value="Fall"> Fall</option>
+                        <option value="Winter"> Winter</option>
+                    </select>
+                <label for="td_year">Year:</label> 
+                    <input type="text" id="td_year" name="td_year" value=""> 
+                <input type="submit" value="Delete" name="takes_drop">
+            </form> 
+    <br>
+    <h5>check grades by semester</h5>
+    <br>
+     <form action="/student/" method="post">
+                <label for="tvsc_stu_id">ID:</label> 
+                    <input type="text" id="tvsc_stu_id" name="tvsc_stu_id" value=""> 
+            <label for="tvsc_sem">Semester:</label>
+            <select name="tvsc_sem" id="tvsc_sem">
+                <option value="Spring"> Spring</option>
+                <option value="Summer"> Summer</option>
+                <option value="Fall"> Fall</option>
+                <option value="Winter"> Winter</option>
+            </select>
+            <input type="submit" value="See" name="takes_view_student_classes">
+        </form>
+    <br>
+    <h5>check section by course id</h5>
+    <br>
+     <form action="/student/" method="post">
+                <label for="sr_course_id">ID:</label> 
+                    <input type="text" id="tvsc_stu_id" name="tvsc_stu_id" value=""> 
+            
+            <input type="submit" value="See" name="section_read">
+        </form>
 {% endblock %}

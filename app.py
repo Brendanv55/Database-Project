@@ -110,21 +110,38 @@ def browse(headers = None, data = None):
 
 #Student's page procedures
 
-@app.route('/takes_enroll/', methods = ['Post','Get'])
+@app.route('/student/', methods = ['Post','Get'])
 def takes_enroll():
     if request.method == 'POST':
-        stu_id=request.form['stu_id']
-        course_id=request.form['course_id']
-        sec_id=request.form['sec_id']
-        sem=request.form['sem']
-        year="2026"
-        grade="A"
-        connector = get_db_conn()
-        cursor = connector.cursor(dictionary=True)
-        fetch_procedure_results(cursor,'takes_enroll',[stu_id, course_id, sec_id, sem, year,grade])
-        #mysql.connector.commit()
-        #cursor.execute('''CALL search_id({})'''.format(stu_id))
-        return render_template('student.html', data=studentUser)
+        if "takes_enroll" in request.form:
+            stu_id=request.form['te_stu_id']
+            course_id=request.form['te_course_id']
+            sec_id=request.form['te_sec_id']
+            sem=request.form['te_sem']
+            year="2026"
+            grade=None
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            fetch_procedure_results(cursor,'takes_enroll',[stu_id, course_id, sec_id, sem, year,grade])
+            return render_template('student.html', data=studentUser)
+        if "takes_drop" in request.form:
+            stu_id=request.form['td_stu_id']
+            course_id=request.form['td_course_id']
+            sec_id=request.form['td_sec_id']
+            sem=request.form['td_sem']
+            year=request.form['td_year']
+            grade=None
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            fetch_procedure_results(cursor,'takes_drop',[stu_id, course_id, sec_id, sem, year,grade])
+            return render_template('student.html', data=studentUser)
+        if "takes_view_student_classes" in request.form:
+            stu_id=request.form['tvsc_stu_id']
+            sem=request.form['tvsc_sem']
+            connector = get_db_conn()
+            cursor = connector.cursor(dictionary=True)
+            data_=fetch_procedure_results(cursor,'takes_view_student_classes',[stu_id, sem])
+            return render_template('student_display.html', data=data_)
 
 @app.route('/teacher/', methods =['Post', 'Get'])
 def teacher():

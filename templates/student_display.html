@@ -1,0 +1,30 @@
+{% extends  '/include/layout.html' %}
+
+{% block content %}
+
+        <div>
+
+            {% if data %}
+                <table border="1" cellpadding="5" cellspacing="5">`
+                    <thead>
+                        <tr>
+                            {% for header in headers %}
+                                <th>{{ header }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                            <tr>
+                                {% for value in row.values() %}
+                                    <td>{{ value }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No data found</p>
+            {% endif %}
+        </div>    
+{% endblock %}
