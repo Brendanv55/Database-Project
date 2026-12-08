@@ -1,29 +1,31 @@
 {% extends  '/include/layout.html' %}
+
 {% block content %}
 
-    
-    <body>
         <div>
-            Results:
+            <!-- browse some data supplied by runner ?  -->
 
-            {%if data%}
-            <table border="1" cellpadding="5" cellspacing="5">
-                <tr>
-                    <th>ID</th>
-                    <th>Course ID</th>
-                    <th>Section ID</th>
-                    <th>Semester</th>
-                    <th>Year</th>
-                    <th>Grade</th>
-                </tr>
-                {% for row in data %}
-                <tr>
-                    {% for d in row %}
-                    <td>{{ d }}</td>
-                    {% endfor %}
-                </tr>
-                {% endfor %}
-            </table>
-            {%endif%} 
+            {% if data %}
+                <table> 
+                    <thead>
+                        <tr>
+                            {% for header in headers %}
+                                <th>{{ header }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in data %}
+                            <tr>
+                                {% for value in row.values() %}
+                                    <td>{{ value }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No data found</p>
+            {% endif %}
         </div>    
 {% endblock %}
