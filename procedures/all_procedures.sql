@@ -18,6 +18,12 @@ begin
 select * from advisor;  
 END//
 
+DROP PROCEDURE IF EXISTS `advisor_read_student`//
+CREATE PROCEDURE `advisor_read_student`(student_ID varchar(5))
+begin 
+select * from advisor where advisor.s_id = student_ID;  
+END//
+
 DROP PROCEDURE IF EXISTS `advisor_update`//
 CREATE PROCEDURE `advisor_update`(student_ID varchar(5), instructor_ID varchar(5))
 BEGIN
